@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="h-full antialiased" lang="es" style="background-color: #050505;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>Akuma Inc | Rust External</title>
+    
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta property="og:title" content="Akuma Inc - Rust External" />
+    <meta property="og:description" content="Undetected. Powerful. Reliable. Dominate the server today." />
+    <meta property="og:image" content="akuma-logo.png" />
+    <meta property="og:theme-color" content="#DC2626">
+    <meta name="theme-color" content="#DC2626">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              gamer: ['Rajdhani', 'sans-serif'],
+            },
+            animation: {
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      body { background-color: #050505; }
+
+      .bg-grid {
+        background-size: 50px 50px;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+      }
+
+      .glass-panel {
+        background: rgba(15, 5, 5, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.1), 0 20px 40px -10px rgba(0,0,0,0.6);
+      }
+
+      .logo-drop { filter: drop-shadow(0 0 25px rgba(220, 38, 38, 0.35)); }
+    </style>
+
+    <script>
+      !function(a,b){"use strict";function c(a){a=a||{};for(var b=1;b<arguments.length;b++){var c=arguments[b];if(c)for(var d in c)c.hasOwnProperty(d)&&("object"==typeof c[d]?deepExtend(a[d],c[d]):a[d]=c[d])}return a}function d(d,g){function h(){if(y){r=b.createElement("canvas"),r.className="pg-canvas",r.style.display="block",d.insertBefore(r,d.firstChild),s=r.getContext("2d"),i();for(var c=Math.round(r.width*r.height/g.density),e=0;c>e;e++){var f=new n;f.setStackPos(e),z.push(f)}a.addEventListener("resize",function(){k()},!1),b.addEventListener("mousemove",function(a){A=a.pageX,B=a.pageY},!1),D&&!C&&a.addEventListener("deviceorientation",function(){F=Math.min(Math.max(-event.beta,-30),30),E=Math.min(Math.max(-event.gamma,-30),30)},!0),j(),q("onInit")}}function i(){r.width=d.offsetWidth,r.height=d.offsetHeight,s.fillStyle=g.dotColor,s.strokeStyle=g.lineColor,s.lineWidth=g.lineWidth}function j(){if(y){u=a.innerWidth,v=a.innerHeight,s.clearRect(0,0,r.width,r.height);for(var b=0;b<z.length;b++)z[b].updatePosition();for(var b=0;b<z.length;b++)z[b].draw();G||(t=requestAnimationFrame(j))}}function k(){i();for(var a=d.offsetWidth,b=d.offsetHeight,c=z.length-1;c>=0;c--)(z[c].position.x>a||z[c].position.y>b)&&z.splice(c,1);var e=Math.round(r.width*r.height/g.density);if(e>z.length)for(;e>z.length;){var f=new n;z.push(f)}else e<z.length&&z.splice(e);for(c=z.length-1;c>=0;c--)z[c].setStackPos(c)}function l(){G=!0}function m(){G=!1,j()}function n(){switch(this.stackPos,this.active=!0,this.layer=Math.ceil(3*Math.random()),this.parallaxOffsetX=0,this.parallaxOffsetY=0,this.position={x:Math.ceil(Math.random()*r.width),y:Math.ceil(Math.random()*r.height)},this.speed={},g.directionX){case"left":this.speed.x=+(-g.maxSpeedX+Math.random()*g.maxSpeedX-g.minSpeedX).toFixed(2);break;case"right":this.speed.x=+(Math.random()*g.maxSpeedX+g.minSpeedX).toFixed(2);break;default:this.speed.x=+(-g.maxSpeedX/2+Math.random()*g.maxSpeedX).toFixed(2),this.speed.x+=this.speed.x>0?g.minSpeedX:-g.minSpeedX}switch(g.directionY){case"up":this.speed.y=+(-g.maxSpeedY+Math.random()*g.maxSpeedY-g.minSpeedY).toFixed(2);break;case"down":this.speed.y=+(Math.random()*g.maxSpeedY+g.minSpeedY).toFixed(2);break;default:this.speed.y=+(-g.maxSpeedY/2+Math.random()*g.maxSpeedY).toFixed(2),this.speed.x+=this.speed.y>0?g.minSpeedY:-g.minSpeedY}}function o(a,b){return b?void(g[a]=b):g[a]}function p(){console.log("destroy"),r.parentNode.removeChild(r),q("onDestroy"),f&&f(d).removeData("plugin_"+e)}function q(a){void 0!==g[a]&&g[a].call(d)}var r,s,t,u,v,w,x,y=!!b.createElement("canvas").getContext,z=[],A=0,B=0,C=!navigator.userAgent.match(/(iPhone|iPod|iPad|Android|BlackBerry|BB10|mobi|tablet|opera mini|nexus 7)/i),D=!!a.DeviceOrientationEvent,E=0,F=0,G=!1;return g=c({},a[e].defaults,g),n.prototype.draw=function(){s.beginPath(),s.arc(this.position.x+this.parallaxOffsetX,this.position.y+this.parallaxOffsetY,g.particleRadius/2,0,2*Math.PI,!0),s.closePath(),s.fill(),s.beginPath();for(var a=z.length-1;a>this.stackPos;a--){var b=z[a],c=this.position.x-b.position.x,d=this.position.y-b.position.y,e=Math.sqrt(c*c+d*d).toFixed(2);e<g.proximity&&(s.moveTo(this.position.x+this.parallaxOffsetX,this.position.y+this.parallaxOffsetY),g.curvedLines?s.quadraticCurveTo(Math.max(b.position.x,b.position.x),Math.min(b.position.y,b.position.y),b.position.x+b.parallaxOffsetX,b.position.y+b.parallaxOffsetY):s.lineTo(b.position.x+b.parallaxOffsetX,b.position.y+b.parallaxOffsetY))}s.stroke(),s.closePath()},n.prototype.updatePosition=function(){if(g.parallax){if(D&&!C){var a=(u-0)/60;w=(E- -30)*a+0;var b=(v-0)/60;x=(F- -30)*b+0}else w=A,x=B;this.parallaxTargX=(w-u/2)/(g.parallaxMultiplier*this.layer),this.parallaxOffsetX+=(this.parallaxTargX-this.parallaxOffsetX)/10,this.parallaxTargY=(x-v/2)/(g.parallaxMultiplier*this.layer),this.parallaxOffsetY+=(this.parallaxTargY-this.parallaxOffsetY)/10}var c=d.offsetWidth,e=d.offsetHeight;switch(g.directionX){case"left":this.position.x+this.speed.x+this.parallaxOffsetX<0&&(this.position.x=c-this.parallaxOffsetX);break;case"right":this.position.x+this.speed.x+this.parallaxOffsetX>c&&(this.position.x=0-this.parallaxOffsetX);break;default:(this.position.x+this.speed.x+this.parallaxOffsetX>c||this.position.x+this.speed.x+this.parallaxOffsetX<0)&&(this.speed.x=-this.speed.x)}switch(g.directionY){case"up":this.position.y+this.speed.y+this.parallaxOffsetY<0&&(this.position.y=e-this.parallaxOffsetY);break;case"down":this.position.y+this.speed.y+this.parallaxOffsetY>e&&(this.position.y=0-this.parallaxOffsetY);break;default:(this.position.y+this.speed.y+this.parallaxOffsetY>e||this.position.y+this.speed.y+this.parallaxOffsetY<0)&&(this.speed.y=-this.speed.y)}this.position.x+=this.speed.x,this.position.y+=this.speed.y},n.prototype.setStackPos=function(a){this.stackPos=a},h(),{option:o,destroy:p,start:m,pause:l}}var e="particleground",f=a.jQuery;a[e]=function(a,b){return new d(a,b)},a[e].defaults={minSpeedX:.1,maxSpeedX:.7,minSpeedY:.1,maxSpeedY:.7,directionX:"center",directionY:"center",density:1e4,dotColor:"#666666",lineColor:"#666666",particleRadius:7,lineWidth:1,curvedLines:!1,proximity:100,parallax:!0,parallaxMultiplier:5,onInit:function(){},onDestroy:function(){}},f&&(f.fn[e]=function(a){if("string"==typeof arguments[0]){var b,c=arguments[0],g=Array.prototype.slice.call(arguments,1);return this.each(function(){f.data(this,"plugin_"+e)&&"function"==typeof f.data(this,"plugin_"+e)[c]&&(b=f.data(this,"plugin_"+e)[c].apply(this,g))}),void 0!==b?b:this}return"object"!=typeof a&&a?void 0:this.each(function(){f.data(this,"plugin_"+e)||f.data(this,"plugin_"+e,new d(this,a))})})}(window,document),function(){for(var a=0,b=["ms","moz","webkit","o"],c=0;c<b.length&&!window.requestAnimationFrame;++c)window.requestAnimationFrame=window[b[c]+"RequestAnimationFrame"],window.cancelAnimationFrame=window[b[c]+"CancelAnimationFrame"]||window[b[c]+"CancelRequestAnimationFrame"];window.requestAnimationFrame||(window.requestAnimationFrame=function(b){var c=(new Date).getTime(),d=Math.max(0,16-(c-a)),e=window.setTimeout(function(){b(c+d)},d);return a=c+d,e}),window.cancelAnimationFrame||(window.cancelAnimationFrame=function(a){clearTimeout(a)})}();
+
+      document.addEventListener("DOMContentLoaded", function() {
+        particleground(document.getElementById('particles-background'), {
+          dotColor: 'rgba(220, 38, 38, 0.4)',
+          lineColor: 'rgba(220, 38, 38, 0.08)',
+          minSpeedX: 0.1, maxSpeedX: 0.3,
+          minSpeedY: 0.1, maxSpeedY: 0.3,
+          lineWidth: 0.5,
+          density: 11000,
+          curvedLines: false,
+          proximity: 80,
+          parallaxMultiplier: 12,
+          particleRadius: 2.2,
+        });
+      });
+    </script>
+  </head>
+  
+  <body class="h-full font-sans text-white leading-normal bg-black">
+    <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 relative overflow-hidden">
+      
+      <div class="absolute inset-0 bg-neutral-950 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-neutral-900 via-neutral-950 to-black -z-50"></div>
+      <div class="absolute inset-0 bg-grid opacity-30 -z-40"></div>
+      <div class="absolute top-0 left-0 w-96 h-96 bg-red-900/30 blur-[120px] rounded-full -translate-x-1/2 -translate-y-1/2 -z-30 animate-pulse-slow"></div>
+      <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-red-800/20 blur-[130px] rounded-full translate-x-1/3 translate-y-1/3 -z-30"></div>
+      <div id="particles-background" class="absolute inset-0 -z-20 overflow-hidden"></div>
+      
+      <div class="glass-panel relative z-10 sm:mx-auto sm:w-full sm:max-w-[420px] rounded-3xl p-8 sm:p-10 transition-all duration-500 hover:border-red-500/30 group/card animate-float">
+        
+        <a class="flex justify-center select-none transition-transform hover:scale-105 duration-300" href="/">
+          <img class="w-auto h-32 logo-drop" src="akuma-logo.png" alt="Akuma Inc Logo" />
+        </a>
+
+        <div class="mt-8 text-center">
+          <h1 class="text-4xl font-bold tracking-wider uppercase text-white mb-3 font-gamer leading-none drop-shadow-xl">
+            Akuma <span class="text-red-600">Inc</span>
+          </h1>
+          <p class="text-gray-300 text-sm mb-8 leading-relaxed font-medium tracking-wide">
+            Premium Rust External Solutions.<br>
+            <span class="text-red-400/80 font-mono text-xs">STATUS: UNDETECTED</span>
+          </p>
+
+          <a href="https://t.me/tecleador" target="_blank" class="group relative w-full overflow-hidden inline-flex items-center justify-center px-6 py-4 text-sm font-bold tracking-widest uppercase text-white bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#7f1d1d] bg-[length:200%_auto] hover:bg-right transition-all duration-500 rounded-xl shadow-[0_0_25px_-5px_rgba(220,38,38,0.4)] hover:shadow-[0_0_40px_-5px_rgba(220,38,38,0.7)] border border-red-500/40">
+            <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-20 transition-opacity"></div>
+            <span class="relative z-10 flex items-center">
+                <svg class="w-5 h-5 mr-3 transition-transform duration-300 group-hover:-rotate-12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 11.944 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.638z"/>
+                </svg>
+                Join Telegram
+            </span>
+          </a>
+
+          <div class="mt-10 grid grid-cols-3 gap-4 border-t border-red-900/30 pt-8 px-4">
+            <div class="flex flex-col items-center group/feat cursor-default">
+                <span class="text-2xl mb-2 transition-transform duration-300 group-hover/feat:scale-125 drop-shadow-[0_0_10px_rgba(255,0,0,0.5)]">🛡️</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500 group-hover/feat:text-white transition-colors">Safe</span>
+            </div>
+            <div class="flex flex-col items-center relative group/feat cursor-default">
+                 <div class="absolute left-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-red-900/40 to-transparent"></div>
+                 <div class="absolute right-0 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-red-900/40 to-transparent"></div>
+                <span class="text-2xl mb-2 transition-transform duration-300 group-hover/feat:scale-125 drop-shadow-[0_0_10px_rgba(255,0,0,0.5)]">⚡</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500 group-hover/feat:text-white transition-colors">Fast</span>
+            </div>
+            <div class="flex flex-col items-center group/feat cursor-default">
+                <span class="text-2xl mb-2 transition-transform duration-300 group-hover/feat:scale-125 drop-shadow-[0_0_10px_rgba(255,0,0,0.5)]">💎</span>
+                <span class="text-[10px] uppercase font-bold tracking-widest text-gray-500 group-hover/feat:text-white transition-colors">Top</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center relative z-10 opacity-50 hover:opacity-100 transition-opacity duration-300">
+        <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] font-medium hover:text-red-500 cursor-default">
+          &copy; 2026 Akuma Inc
+        </p>
+      </div>
+
+    </div>
+  </body>
+</html>
